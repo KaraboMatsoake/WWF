@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- SEO & social meta snippet: paste into <head> -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WWF — Protecting Nature | [Replace with page title]</title>
+<meta name="description" content="WWF South Africa — protecting endangered species and habitats. Learn about our projects, news, and how you can help.">
+<meta name="keywords" content="WWF, wildlife conservation, South Africa, endangered species, donate, conservation projects">
+<link rel="canonical" href="https://example.org/REPLACE-WITH-PAGE-URL">
+
+<!-- Open Graph -->
+<meta property="og:title" content="WWF — Protecting Nature">
+<meta property="og:description" content="WWF South Africa — protecting endangered species and habitats.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.org/REPLACE-WITH-PAGE-URL">
+<meta property="og:image" content="https://example.org/path/to/og-image.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WWF — Protecting Nature">
+<meta name="twitter:description" content="WWF South Africa — protecting endangered species and habitats.">
+<meta name="twitter:image" content="https://example.org/path/to/og-image.jpg">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "WWF South Africa",
+  "url": "https://example.org/",
+  "logo": "https://example.org/path/to/logo.jpg",
+  "sameAs": [
+    "https://www.facebook.com/wwf",
+    "https://twitter.com/wwf"
+  ]
+}
+</script>
+
+    <meta charset="UTF-8">
+    <title>Products - Wildlife Perseverance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Products</h1>
+</header>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="news.html">News</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<main>
+    <h2>Shop Merchandise</h2>
+    <div class="products">
+        <div class="product-item" onclick="openForm('Wildlife T-Shirt')">
+            <img src="wlp shirt.jpg" alt="T-Shirt">
+            <h3>Wildlife T-Shirt</h3>
+            <p>R250</p>
+        </div>
+        <div class="product-item" onclick="openForm('Forest Hoodie')">
+            <img src="wlp hoodie.jpg" alt="Hoodie">
+            <h3>Forest Hoodie</h3>
+            <p>R500</p>
+        </div>
+        <div class="product-item" onclick="openForm('Perseverance Cap')">
+            <img src="wlp cap.jpg" alt="Cap">
+            <h3>Perseverance Cap</h3>
+            <p>R150</p>
+        </div>
+        <div class="product-item" onclick="openForm('Adventure Bag')">
+            <img src="wlp tote.jpg" alt="Bag">
+            <h3>Adventure Bag</h3>
+            <p>R350</p>
+        </div>
+    </div>
+
+    <!-- Donation Section -->
+    <h2 style="margin-top:40px;">Support Our Cause</h2>
+    <p>If you’d like to support us but don’t want to purchase merchandise, you can make a donation:</p>
+    <button class="donate-btn" onclick="openForm('Donation')">Donate Now</button>
+
+    <!-- Modal Form -->
+    <div id="orderFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeForm()">&times;</span>
+            <h3 id="modalTitle">Order / Donation</h3>
+            <form id="donationForm">
+                <input type="text" name="donorName" placeholder="Your Name" required>
+                <input type="email" name="donorEmail" placeholder="Your Email" required>
+                <input type="number" name="amount" placeholder="Enter amount or quantity" required min="1">
+                <input type="text" name="itemName" id="itemName" readonly style="display:none;">
+                <button type="submit">Submit</button>
+                <p id="formMessage"></p>
+            </form>
+        </div>
+    </div>
+</main>
+<footer>
+    &copy; <span id="year"></span> Wildlife Perseverance
+</footer>
+
+<script>
+/* Basic front-end script to handle the static donation form and nav toggle */
+document.addEventListener('DOMContentLoaded', function () {
+  // Set footer year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Donation form handling (static)
+  const form = document.getElementById('donationForm');
+  const formMessage = document.getElementById('formMessage');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = form.donorName.value.trim();
+      const email = form.donorEmail.value.trim();
+      const amount = form.amount.value.trim();
+      const item = form.itemName.value.trim();
+
+      if (!name || !email || !amount || Number(amount) <= 0) {
+        formMessage.textContent = 'Please fill in all required fields and enter a valid amount.';
+        formMessage.style.color = '#cc3b3b';
+        return;
+      }
+
+      formMessage.style.color = '';
+      formMessage.textContent = `Thank you, ${name}! You have submitted ${item} with amount/quantity R${Number(amount).toLocaleString()}. (This is a static demo.)`;
+      form.reset();
+      closeForm();
+    });
+  }
+
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navList = document.getElementById('nav-list');
+
+  if (navToggle && navList) {
+    navToggle.addEventListener('click', function () {
+      const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+      this.setAttribute('aria-expanded', !expanded);
+      navList.style.display = !expanded ? 'flex' : '';
+      navList.style.flexDirection = !expanded ? 'column' : '';
+    });
+
+    navList.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) {
+          navList.style.display = '';
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+});
+
+// Open and close modal functions
+function openForm(item) {
+    document.getElementById('orderFormModal').style.display = 'block';
+    document.getElementById('modalTitle').textContent = item === 'Donation' ? 'Donation Form' : `Order: ${item}`;
+    document.getElementById('itemName').value = item;
+}
+
+function closeForm() {
+    document.getElementById('orderFormModal').style.display = 'none';
+}
+</script>
+
+<style>
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #D9C9B6;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #6B4C3B;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+.close {
+    color: #C35D3A;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #6B4C3B;
+}
+
+.modal-content input, .modal-content button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #6B4C3B;
+}
+
+.modal-content button {
+    background-color: #C35D3A;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background-color: #6B4C3B;
+}
+</style>
+</body>
+</html>

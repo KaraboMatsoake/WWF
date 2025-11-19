@@ -1,0 +1,10 @@
+SEO Checklist (practical)
+1. Unique <title> and <meta description> per page (50-60 chars title, 120-155 desc).
+2. Use H1 (one per page), H2s for sections. Include keywords naturally.
+3. Add alt text to every image (describe function + keywords).
+4. Add structured data (JSON-LD) for Organization, BreadcrumbList, and Article for news.
+5. Create robots.txt and sitemap.xml and submit to Google Search Console.
+6. Add Open Graph and Twitter Card metadata for social sharing.
+7. Use semantic HTML and accessible forms (labels, role attributes).
+8. Ensure page performance: compress images, enable lazy-loading, minify CSS/JS.
+9. Mobile-first responsive layout; test with Lighthouse.

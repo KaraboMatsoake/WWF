@@ -1,0 +1,10 @@
+HOW TO APPLY THESE ADDITIONS
+1. Copy 'additions/meta_head.html' content into the <head> section of each HTML page, updating title, description, canonical, and og:image links.
+2. Replace or insert the contact form markup in contact.html with 'additions/contact-form-snippet.html' (update the action URL to your server handler).
+3. Add a script tag to the end of each page before </body>:
+   <script src="assets/js/main.js"></script>
+4. Add CSS classes for '.animate-on-scroll' and '.in-view' in style.css, e.g.:
+   .animate-on-scroll { opacity:0; transform: translateY(12px); transition: all 600ms ease; }
+   .animate-on-scroll.in-view { opacity:1; transform: none; }
+5. Optimize images in the 'images' directory: use webp where possible, add alt attributes.
+6. Create 'sitemap.xml' at the site root and a simple 'robots.txt'.

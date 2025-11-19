@@ -1,0 +1,129 @@
+/* style.css - Wildlife Perseverance Theme */
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #D9C9B6; /* Sand background */
+    color: #1C1C1C; /* Charcoal text */
+}
+
+header {
+    background-color: #6B4C3B; /* Earthy brown */
+    color: #FFFFFF;
+    padding: 20px 0;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #3A5F41; /* Forest green */
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 10px 0;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #C35D3A; /* Rust accent */
+}
+
+main {
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: #6B4C3B;
+}
+
+.hero {
+    width: 100%;
+    height: 300px;
+    background: url('https://via.placeholder.com/1200x300') center/cover no-repeat;
+    margin-bottom: 20px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    margin-bottom: 20px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.products {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product-item {
+    border: 1px solid #6B4C3B;
+    padding: 10px;
+    width: 200px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+}
+
+.product-item img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: #3A5F41;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #6B4C3B;
+    border-radius: 5px;
+}
+
+.contact-form button {
+    background-color: #C35D3A;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #6B4C3B;
+}
+
+.donate-btn {
+    background-color: #C35D3A; /* Rust accent */
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 20px;
+}
+
+.donate-btn:hover {
+    background-color: #6B4C3B; /* Earthy brown on hover */
+}
